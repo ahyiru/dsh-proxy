@@ -25,7 +25,11 @@ export function apply(ctx, {port, authHosts, authConfig} = {}) {
         }
         next();
       });
-      codeAuth(authConfig, app);
+      try {
+        codeAuth(authConfig, app);
+      } catch (err) {
+        console.error(`❌ 鉴权服务启动失败，如需启用请完善 [authConfig] 配置！Error: ${err.message}`);
+      }
     });
 
     return () => {
@@ -94,12 +98,12 @@ dsh plugin --profile web remove @huxy/dsh-proxy
           clientSecret: 'xxx'
           refreshToken: 'xxx'
         from: 'XX <xxx@gmail.com>'
-        subject: 'XX 访问验证码'
+        subject: 'XX DSH 访问验证码'
       allowedEmails:
         - 'xxx@gmail.com'
         - 'xxx@qq.com'
       page:
-        title: 'XX 团队'
+        title: 'XX DSH'
         tips: '请使用 XX 团队电子邮件验证！'
         footer: '仅供 XX 团队使用。'
 
